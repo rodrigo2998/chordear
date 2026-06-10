@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChordEar — Detector de acordes para guitarra</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header>
+    <h1>Chord<span>Ear</span></h1>
+    <p class="subtitle">Detector de acordes de guitarra en tiempo real</p>
+  </header>
+
+  <section class="controls">
+    <button id="btnStart" class="btn-main">🎤 Comenzar a escuchar</button>
+    <div class="level-wrap">
+      <span class="level-label">Nivel</span>
+      <div class="level-meter"><div id="levelBar"></div></div>
+    </div>
+  </section>
+
+  <section class="result" id="resultPanel">
+    <div class="chord-symbol" id="chordSymbol">—</div>
+    <div class="chord-reading" id="chordReading">Toca un acorde en tu guitarra…</div>
+    <div class="chord-quality" id="chordQuality"></div>
+
+    <div class="notes-row" id="notesRow"></div>
+
+    <div class="confidence-wrap">
+      <span class="level-label">Confianza</span>
+      <div class="confidence-meter"><div id="confidenceBar"></div></div>
+    </div>
+  </section>
+
+  <section class="chroma-section">
+    <h2>Notas detectadas (cromagrama)</h2>
+    <div class="chroma" id="chromaBars"></div>
+  </section>
+
+  <footer>
+    <p>💡 Al iniciar, la app calibra el ruido ambiente durante 1 segundo — no toques
+    todavía. Deja sonar el acorde 1–2 segundos y acércate al micrófono. La detección por
+    cuerda individual no es posible con un solo micrófono (las cuerdas se mezclan en la
+    señal); en su lugar se muestran todas las notas detectadas del acorde.</p>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
